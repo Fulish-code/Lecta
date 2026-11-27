@@ -1,0 +1,15 @@
+{
+  "name": "essentials",
+  "description": "Verify before claiming done, debug from the root cause, and keep a handoff file between sessions. / Verificar antes de dar algo por hecho, depurar desde la causa raíz y dejar un traspaso entre sesiones.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "debugging",
+    "handoff"
+  ]
+}

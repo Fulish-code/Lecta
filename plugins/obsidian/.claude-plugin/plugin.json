@@ -1,0 +1,15 @@
+{
+  "name": "obsidian",
+  "description": "Obsidian Flavored Markdown: wikilinks, callouts, properties and embeds. / Sintaxis de Obsidian.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "markdown",
+    "notes"
+  ]
+}

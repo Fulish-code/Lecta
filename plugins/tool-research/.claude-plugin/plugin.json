@@ -1,0 +1,15 @@
+{
+  "name": "tool-research",
+  "description": "Find, compare and recommend libraries, CLIs, extensions, databases or agent skills from primary sources. / Buscar, comparar y recomendar herramientas con fuentes primarias.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "dependencies",
+    "tools"
+  ]
+}

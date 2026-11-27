@@ -1,0 +1,15 @@
+{
+  "name": "ponytail",
+  "description": "The smallest complete change: reuse the project, the stdlib or an installed dependency before writing new code; plus review, audit and shortcut-debt reports. / El cambio completo más pequeño, con revisión, auditoría y deuda.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "simplicity",
+    "review",
+    "refactoring"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "git-guard",
+  "description": "Hook that blocks destructive git commands (force push, reset --hard, clean -f, branch -D...) and allows a normal push. Needs Python 3. / Hook que bloquea órdenes de git destructivas y permite el push normal. Requiere Python 3.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "git",
+    "safety",
+    "hook"
+  ]
+}

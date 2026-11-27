@@ -1,0 +1,14 @@
+{
+  "name": "tdd",
+  "description": "Test-driven development: the failing test comes first, and the tests stay honest. / Desarrollo guiado por pruebas: primero la prueba que falla.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "testing",
+    "tdd"
+  ]
+}

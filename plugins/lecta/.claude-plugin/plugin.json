@@ -1,0 +1,15 @@
+{
+  "name": "lecta",
+  "description": "Lecta setup assistant: looks at your project, asks your preferences once and proposes which Lecta packs to install. / Asistente de Lecta: mira el proyecto, pregunta tus preferencias una vez y propone qué paquetes instalar.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "setup",
+    "catalog",
+    "skills"
+  ]
+}

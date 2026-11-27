@@ -1,0 +1,87 @@
+{
+  "name": "lecta",
+  "owner": {
+    "name": "Fulish-code"
+  },
+  "metadata": {
+    "description": "Lecta: a curated, reviewed and bilingual (EN/ES) catalog of Claude Code skills, grouped in small packs. / Catálogo curado, revisado y bilingüe de skills para Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "lecta",
+      "source": "./plugins/lecta",
+      "description": "Lecta setup assistant: looks at your project, asks your preferences once and proposes which Lecta packs to install. / Asistente de Lecta: mira el proyecto, pregunta tus preferencias una vez y propone qué paquetes instalar.",
+      "license": "MIT",
+      "keywords": [
+        "setup",
+        "catalog",
+        "skills"
+      ]
+    },
+    {
+      "name": "essentials",
+      "source": "./plugins/essentials",
+      "description": "Verify before claiming done, debug from the root cause, and keep a handoff file between sessions. / Verificar antes de dar algo por hecho, depurar desde la causa raíz y dejar un traspaso entre sesiones.",
+      "license": "MIT",
+      "keywords": [
+        "verification",
+        "debugging",
+        "handoff"
+      ]
+    },
+    {
+      "name": "git-guard",
+      "source": "./plugins/git-guard",
+      "description": "Hook that blocks destructive git commands (force push, reset --hard, clean -f, branch -D...) and allows a normal push. Needs Python 3. / Hook que bloquea órdenes de git destructivas y permite el push normal. Requiere Python 3.",
+      "license": "MIT",
+      "keywords": [
+        "git",
+        "safety",
+        "hook"
+      ]
+    },
+    {
+      "name": "tdd",
+      "source": "./plugins/tdd",
+      "description": "Test-driven development: the failing test comes first, and the tests stay honest. / Desarrollo guiado por pruebas: primero la prueba que falla.",
+      "license": "MIT",
+      "keywords": [
+        "testing",
+        "tdd"
+      ]
+    },
+    {
+      "name": "obsidian",
+      "source": "./plugins/obsidian",
+      "description": "Obsidian Flavored Markdown: wikilinks, callouts, properties and embeds. / Sintaxis de Obsidian.",
+      "license": "MIT",
+      "keywords": [
+        "obsidian",
+        "markdown",
+        "notes"
+      ]
+    },
+    {
+      "name": "ponytail",
+      "source": "./plugins/ponytail",
+      "description": "The smallest complete change: reuse the project, the stdlib or an installed dependency before writing new code; plus review, audit and shortcut-debt reports. / El cambio completo más pequeño, con revisión, auditoría y deuda.",
+      "license": "MIT",
+      "keywords": [
+        "simplicity",
+        "review",
+        "refactoring"
+      ]
+    },
+    {
+      "name": "tool-research",
+      "source": "./plugins/tool-research",
+      "description": "Find, compare and recommend libraries, CLIs, extensions, databases or agent skills from primary sources. / Buscar, comparar y recomendar herramientas con fuentes primarias.",
+      "license": "MIT",
+      "keywords": [
+        "research",
+        "dependencies",
+        "tools"
+      ]
+    }
+  ]
+}
