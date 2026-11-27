@@ -1,6 +1,6 @@
 {
   "name": "essentials",
-  "description": "Verify before claiming done, debug from the root cause, and keep a handoff file between sessions. / Verificar antes de dar algo por hecho, depurar desde la causa raíz y dejar un traspaso entre sesiones.",
+  "description": "Verify before claiming done, debug from the root cause, handle review feedback with rigor, and keep a handoff file between sessions. / Verificar antes de dar algo por hecho, depurar desde la causa raíz, procesar revisiones con rigor y dejar un traspaso entre sesiones.",
   "author": {
     "name": "Fulish-code"
   },
@@ -10,6 +10,7 @@
   "keywords": [
     "verification",
     "debugging",
+    "review",
     "handoff"
   ]
 }

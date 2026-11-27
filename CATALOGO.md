@@ -29,6 +29,11 @@ entero el `SKILL.md`, cada referencia, cada script y cada hook, y que no hace na
 | `obsidian` | `obsidian-markdown` | obsidianmd/obsidian-skills (oficial, MIT) | Sintaxis de Obsidian: wikilinks, callouts, propiedades, embeds | Ninguno |
 | `ponytail` · `ponytail-reports` | `ponytail`, `ponytail-debt` · `ponytail-review`, `ponytail-audit` | DietrichGebert/ponytail (MIT, commit `ebd8654`) | El cambio completo más pequeño: reutilizar el proyecto, la stdlib o una dependencia ya instalada; niveles lite/full/ultra. Revisión de cambios, auditoría del repo y lista de comentarios `shortcut:` | Solo las skills, sin el plugin ni sus hooks en Node. Los informes salen en el idioma del usuario. Descartadas `-gain` (cifras del benchmark del autor) y `-help`. Partido en dos paquetes para que los informes no cuenten en el límite de skills |
 | `tool-research` | `tool-finder` | PaulRBerg/agent-skills (MIT, commit `bacb99d`) | Busca, compara y recomienda librerías, CLIs, extensiones, bases de datos o skills con fuentes primarias; primero mira si basta la stdlib o lo instalado | Quitada la cabecera `coordination: exempt` del autor y `agents/openai.yaml`; añadidos `winget`/`scoop` para Windows y responder en el idioma del usuario |
+| `essentials` | `receiving-code-review` | obra/superpowers (commit `22f0b46`) | Verificar cada comentario de revisión contra el código antes de aplicarlo; rebatir con motivos, sin obediencia ciega ni halagos | Quitada una referencia al archivo de instrucciones de superpowers |
+| `obsidian` | `obsidian-bases`, `json-canvas` | obsidianmd/obsidian-skills (oficial, commit `9c9560a`) | Vistas `.base` (tablas, tarjetas, filtros, fórmulas) y mapas `.canvas` (nodos, aristas, grupos) | Ninguno |
+| `planning` | `writing-plans` | obra/superpowers (commit `22f0b46`) | Convierte una especificación en tareas pequeñas con archivos, firmas, pruebas y comandos exactos, con autorrevisión | Sin worktrees ni otras skills de superpowers; planes en `docs/plans/`; los commits siguen las reglas del proyecto; los dos modos de ejecución explicados dentro |
+| `planning` | `doubt-driven-development` | addyosmani/agent-skills (MIT, commit `e997ac5`) | Revisión adversarial en contexto limpio de las decisiones arriesgadas: CLAIM → EXTRACT → DOUBT → RECONCILE → STOP, máximo 3 ciclos | Solo con `/` (cada ciclo lanza un subagente); sin las personas ni la referencia de orquestación del autor; la segunda opinión con otro modelo se ofrece una vez y solo con un sí explícito, porque manda el código a terceros |
+| `grill` | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling` | mattpocock/skills (MIT, commit `6f7f783`) | Entrevista de diseño por rondas con respuesta recomendada para cada pregunta; `domain-modeling` mantiene `GLOSSARY.md` y ADRs mínimos | Ninguno, salvo los nombres de las skills dentro del plugin |
 | `lecta` | `setup` | propia | Mira el proyecto, pregunta preferencias una vez y propone qué instalar | — |
 
 Prioridades entre skills: ver [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.md) (sección 3).
@@ -54,17 +59,18 @@ Prioridades entre skills: ver [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.
 ### Planificación y diseño
 | Skill | Repo | Para qué | Nota |
 |---|---|---|---|
-| `writing-plans` | obra/superpowers | Convierte un diseño en microtareas con archivos y comandos exactos | Solo texto; candidata fuerte para cambios grandes |
-| `grill-with-docs` / `grill-me` | mattpocock/skills (333k★) | Te entrevista sobre el diseño y mantiene un glosario y ADRs | Útil si el proyecto documenta sus decisiones |
-| `doubt-driven-development` | addyosmani/agent-skills (120k★) | Revisor adversarial antes de decisiones arriesgadas | |
 | `spec-driven-development` | addyosmani/agent-skills | Requisitos vivos en git y tareas ordenadas | Más para proyectos con especificación |
 | `brainstorming` | obra/superpowers | Preguntas y diseño antes de programar | ⚠ trae un servidor web propio (scripts Node): revisar o quedarse solo con `SKILL.md` |
 
 ### Pruebas y revisión
 | Skill | Repo | Para qué | Nota |
 |---|---|---|---|
-| `requesting-code-review` / `receiving-code-review` | obra/superpowers | Revisión por un subagente limpio; procesar comentarios sin obedecer a ciegas | Claude Code ya trae `/code-review` |
+| `requesting-code-review` | obra/superpowers | Revisión por un subagente limpio | Claude Code ya trae `/code-review`; `receiving-code-review` ya está en `essentials` |
 | `diagnosing-bugs` | mattpocock/skills | Depuración guiada | Se solapa con `systematic-debugging` |
+| `code-review` | mattpocock/skills (942k instalaciones) | Revisa el diff con dos subagentes: estándares y fidelidad a la especificación | Se solapa con `/code-review` de Claude Code |
+| `code-review-and-quality` | addyosmani/agent-skills | Revisión antes de fusionar en 5 ejes con severidades estilo Google | Se solapa con `/code-review` |
+| `review-walkthrough` | trailofbits/skills (CC-BY-SA) | Recorrido HTML de los cambios de una rama para leerlos | Útil para cambios grandes hechos con IA |
+| `browser-testing-with-devtools` | addyosmani/agent-skills | DOM, consola, red y Core Web Vitals con Chrome DevTools MCP | Solo web; trae MCP |
 | `mutation-testing` | trailofbits/skills (8k★, CC-BY-SA) | Comprueba si las pruebas detectarían fallos de verdad | |
 | `webapp-testing` | anthropics/skills | Pruebas de webs con Playwright | Solo proyectos web |
 | `playwright-cli` · `playwright-best-practices` · `playwright-skill` | microsoft/playwright-cli (15k★) · currents-dev (443★) · lackeyjb (3k★) | Navegador desde la terminal / buenas prácticas / capturas | Solo web |
@@ -72,10 +78,12 @@ Prioridades entre skills: ver [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.
 ### Calidad y arquitectura
 | Skill | Repo | Para qué | Nota |
 |---|---|---|---|
-| `improve-codebase-architecture` | mattpocock/skills | Busca fricción arquitectónica y propone refactors | |
+| `improve-codebase-architecture` | mattpocock/skills | Busca fricción arquitectónica y propone refactors en un informe HTML | ⚠ Depende de otras 3 skills (`codebase-design`, `domain-modeling`, `grilling`) y el informe carga Tailwind y Mermaid desde CDN. Revisada el 2026-11-27: pendiente de adaptar |
 | `code-simplification` | addyosmani/agent-skills | Simplificar sin cambiar el comportamiento | Claude Code ya trae `/simplify` |
 | `clean-architecture` · `kent-beck-style` | nathankim0/clean-architecture-skills (119★) | Dirección de dependencias, diseño simple | |
 | `ub-quality` | robert-hoffmann/uncle-bob (37★) | Calidad al estilo Uncle Bob (Clean Code), acotada al código tocado | Repo pequeño |
+| `clean-code` | absolutelyskilled | Clean Code, SOLID y TDD en un solo `SKILL.md` ligero | Alternativa ligera a las de Uncle Bob; falta comprobar el repo |
+| `clean-general` · `clean-names` · `clean-tests` · `boy-scout` | ertugrul-dmr | Reglas numeradas de Clean Code (G5–G36, N1–N7, T1–T9) | Solo Python y TypeScript |
 
 ### Git y versiones
 | Skill | Repo | Para qué | Nota |
@@ -86,7 +94,7 @@ Prioridades entre skills: ver [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.
 ### Documentación y Obsidian
 | Skill | Repo | Para qué | Nota |
 |---|---|---|---|
-| `obsidian-bases` · `json-canvas` · `defuddle` · `obsidian-cli` | obsidianmd/obsidian-skills (oficial) | Vistas `.base`, mapas `.canvas`, limpiar webs a Markdown, controlar Obsidian | Fiables por origen; falta leerlas |
+| `defuddle` · `obsidian-cli` | obsidianmd/obsidian-skills (oficial) | Limpiar webs a Markdown, controlar Obsidian | Necesitan herramientas externas (CLI de defuddle, CLI de Obsidian); falta leerlas |
 | `developer-docs-framework` | anivar/developer-docs-framework (19★, licencia sin declarar) | Diátaxis + guías de estilo, plantillas y checklist | Repo pequeño y nuevo |
 | `documentation-engineer` (subagente) | rohitg00/awesome-claude-code-toolkit (2.8k★) | Contrasta la documentación con el código real | |
 | `docs-create-local` · `obsidian-master-skill` | julianobarbosa/claude-code-skills (17★) | Guardar docs externas en local / skill única de Obsidian | Repo pequeño |

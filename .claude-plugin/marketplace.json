@@ -21,11 +21,12 @@
     {
       "name": "essentials",
       "source": "./plugins/essentials",
-      "description": "Verify before claiming done, debug from the root cause, and keep a handoff file between sessions. / Verificar antes de dar algo por hecho, depurar desde la causa raíz y dejar un traspaso entre sesiones.",
+      "description": "Verify before claiming done, debug from the root cause, handle review feedback with rigor, and keep a handoff file between sessions. / Verificar antes de dar algo por hecho, depurar desde la causa raíz, procesar revisiones con rigor y dejar un traspaso entre sesiones.",
       "license": "MIT",
       "keywords": [
         "verification",
         "debugging",
+        "review",
         "handoff"
       ]
     },
@@ -53,12 +54,13 @@
     {
       "name": "obsidian",
       "source": "./plugins/obsidian",
-      "description": "Obsidian Flavored Markdown: wikilinks, callouts, properties and embeds. / Sintaxis de Obsidian.",
+      "description": "Obsidian files: Flavored Markdown (wikilinks, callouts, properties, embeds), Bases (.base) and JSON Canvas (.canvas). / Archivos de Obsidian: Markdown, Bases y Canvas.",
       "license": "MIT",
       "keywords": [
         "obsidian",
         "markdown",
-        "notes"
+        "bases",
+        "canvas"
       ]
     },
     {
@@ -81,6 +83,29 @@
         "review",
         "audit",
         "quality"
+      ]
+    },
+    {
+      "name": "planning",
+      "source": "./plugins/planning",
+      "license": "MIT",
+      "description": "Turn a spec into an exact, test-first implementation plan, and put risky decisions through an adversarial fresh-context review. / Convertir una especificación en un plan exacto y someter las decisiones arriesgadas a una revisión adversarial.",
+      "keywords": [
+        "planning",
+        "plans",
+        "review"
+      ]
+    },
+    {
+      "name": "grill",
+      "source": "./plugins/grill",
+      "license": "MIT",
+      "description": "Relentless design interviews in rounds, and a living domain glossary with ADRs. / Entrevistas de diseño por rondas y un glosario del dominio con ADRs.",
+      "keywords": [
+        "design",
+        "interview",
+        "glossary",
+        "adr"
       ]
     },
     {

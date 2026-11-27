@@ -1,0 +1,15 @@
+{
+  "name": "planning",
+  "description": "Turn a spec into an exact, test-first implementation plan, and put risky decisions through an adversarial fresh-context review. / Convertir una especificación en un plan exacto y someter las decisiones arriesgadas a una revisión adversarial.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "plans",
+    "review"
+  ]
+}

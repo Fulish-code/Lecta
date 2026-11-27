@@ -29,12 +29,14 @@ claude plugin install essentials@lecta --scope project
 | Pack | What you get |
 |---|---|
 | `lecta` | `/lecta:setup`: the assistant that picks packs for a project |
-| `essentials` | `verification-before-completion`, `systematic-debugging`, `handoff` (session handoff file) |
+| `essentials` | `verification-before-completion`, `systematic-debugging`, `receiving-code-review`, `handoff` (session handoff file) |
 | `git-guard` | Hook that blocks destructive git commands (force push, `reset --hard`, `clean -f`, `branch -D`...) and allows a normal push. Needs Python 3 |
 | `tdd` | `test-driven-development` |
-| `obsidian` | `obsidian-markdown` |
+| `obsidian` | `obsidian-markdown`, `obsidian-bases`, `json-canvas` |
 | `ponytail` | `ponytail`, `ponytail-debt`: the smallest complete change, and a ledger of the shortcuts taken |
 | `ponytail-reports` | `ponytail-review`, `ponytail-audit`: one-shot review of a change or audit of a whole repo |
+| `planning` | `writing-plans`: exact, test-first implementation plans · `doubt-driven-development`: adversarial review of risky decisions |
+| `grill` | `grill-me`, `grill-with-docs`, `grilling`, `domain-modeling`: design interviews, glossary and ADRs |
 | `tool-research` | `tool-finder`: choose libraries and tools from primary sources |
 
 Suggested start: `essentials` + `git-guard`, then `tdd` if the project has tests.

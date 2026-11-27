@@ -29,12 +29,14 @@ claude plugin install essentials@lecta --scope project
 | Paquete | Qué trae |
 |---|---|
 | `lecta` | `/lecta:setup`: el asistente que elige paquetes para un proyecto |
-| `essentials` | `verification-before-completion`, `systematic-debugging`, `handoff` (archivo de traspaso entre sesiones, `RETOMAR.md` si hablas español) |
+| `essentials` | `verification-before-completion`, `systematic-debugging`, `receiving-code-review`, `handoff` (archivo de traspaso entre sesiones, `RETOMAR.md` si hablas español) |
 | `git-guard` | Hook que bloquea órdenes de git destructivas (push forzado, `reset --hard`, `clean -f`, `branch -D`...) y permite el push normal. Requiere Python 3 |
 | `tdd` | `test-driven-development` |
-| `obsidian` | `obsidian-markdown` |
+| `obsidian` | `obsidian-markdown`, `obsidian-bases`, `json-canvas` |
 | `ponytail` | `ponytail`, `ponytail-debt`: el cambio completo más pequeño y la lista de atajos tomados |
 | `ponytail-reports` | `ponytail-review`, `ponytail-audit`: revisión de un cambio o auditoría del repo entero, a petición |
+| `planning` | `writing-plans`: planes de implementación exactos y con la prueba primero · `doubt-driven-development`: revisión adversarial de decisiones arriesgadas |
+| `grill` | `grill-me`, `grill-with-docs`, `grilling`, `domain-modeling`: entrevistas de diseño, glosario y ADRs |
 | `tool-research` | `tool-finder`: elegir librerías y herramientas con fuentes primarias |
 
 Para empezar: `essentials` + `git-guard`, y `tdd` si el proyecto tiene pruebas.

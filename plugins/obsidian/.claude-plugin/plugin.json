@@ -1,6 +1,6 @@
 {
   "name": "obsidian",
-  "description": "Obsidian Flavored Markdown: wikilinks, callouts, properties and embeds. / Sintaxis de Obsidian.",
+  "description": "Obsidian files: Flavored Markdown (wikilinks, callouts, properties, embeds), Bases (.base) and JSON Canvas (.canvas). / Archivos de Obsidian: Markdown, Bases y Canvas.",
   "author": {
     "name": "Fulish-code"
   },
@@ -10,6 +10,7 @@
   "keywords": [
     "obsidian",
     "markdown",
-    "notes"
+    "bases",
+    "canvas"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "name": "grill",
+  "description": "Relentless design interviews in rounds, and a living domain glossary with ADRs. / Entrevistas de diseño por rondas y un glosario del dominio con ADRs.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "interview",
+    "glossary",
+    "adr"
+  ]
+}

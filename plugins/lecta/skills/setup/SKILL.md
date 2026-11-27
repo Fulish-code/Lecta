@@ -45,22 +45,29 @@ Install with `claude plugin install <pack>@lecta --scope project`.
 
 | Pack | Skills | When it fits |
 |---|---|---|
-| `essentials` | `verification-before-completion`, `systematic-debugging`, `handoff` (only with `/essentials:handoff`) | Any project with code |
+| `essentials` | `verification-before-completion`, `systematic-debugging`, `receiving-code-review`, `handoff` (only with `/essentials:handoff`) | Any project with code |
 | `git-guard` | Hook: blocks force push, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, deleting tags or stashes, history rewrites. Allows a normal push. Needs Python 3 | Any git repository |
 | `tdd` | `test-driven-development` | Projects with automated tests (or that should have them) |
-| `obsidian` | `obsidian-markdown` | Projects with an Obsidian vault or Obsidian notes |
+| `obsidian` | `obsidian-markdown`, `obsidian-bases`, `json-canvas` | Projects with an Obsidian vault or Obsidian notes. In copy mode, `obsidian-bases` only if the vault has `.base` files or the user wants database views, `json-canvas` only for `.canvas` files or diagrams |
 | `ponytail` | `ponytail` (lite/full/ultra), `ponytail-debt` | Projects with code where lean changes matter. `ponytail-debt` pays off when the code uses `shortcut:` comments (search for them) |
 | `ponytail-reports` | `ponytail-review`, `ponytail-audit` (one-shot reports) | `ponytail-audit` when inheriting a repo or before a big cleanup. Skip `ponytail-review` if the user already uses `/code-review` |
+| `planning` | `writing-plans`, `doubt-driven-development` (only with `/planning:doubt-driven-development`) | Projects with multi-step changes worth planning first; doubt-driven for risky decisions (migrations, auth, concurrency, irreversible steps) |
+| `grill` | `grilling`, `grill-me` and `grill-with-docs` (both only with `/`), `domain-modeling` | When designs are discussed before coding; `grill-with-docs` / `domain-modeling` when the project keeps (or should keep) a `GLOSSARY.md` and ADRs. Skip `domain-modeling` if the project already has its own decision log |
 | `tool-research` | `tool-finder` | Whenever a dependency or tool has to be chosen |
 
 Profiles: **base** `essentials` + `git-guard`; **with tests** + `tdd`; **with Obsidian notes** + `obsidian`;
-**choosing a stack or many dependencies** + `tool-research`; **lean code** + `ponytail`; **inherited repo** + `ponytail-reports`.
+**choosing a stack or many dependencies** + `tool-research`; **lean code** + `ponytail`; **inherited repo** + `ponytail-reports`; **big or risky changes** + `planning`;
+**design discussions, domain language** + `grill`.
 
 Overlaps and precedence:
 - `tdd` + `ponytail`: TDD wins (the failing test first). Ponytail only asks for "a small test", which could come
   later. Write this in the project notes.
 - `ponytail-review` overlaps with Claude Code's built-in `/code-review`; use one, not both.
 - Do not add a second debugging skill next to `systematic-debugging`.
+- `writing-plans` already writes test-first steps; with `tdd` installed they agree. Plans follow the project's commit
+  rules, never the example in the skill.
+- Skills that only run with `/` (`handoff`, `grill-me`, `grill-with-docs`, `doubt-driven-development`) cost almost
+  nothing until used; they barely count against the 4-8 limit.
 - Built into Claude Code, no skill needed: `/code-review`, `/simplify`, `/security-review`.
 - In copy mode a pack can be partial: copy only the skills that fit (for example only `ponytail`, without `ponytail-debt`).
 
