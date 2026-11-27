@@ -43,7 +43,7 @@ Precedence between skills: see [packs.md](plugins/lecta/skills/setup/references/
 | `tech-selection-research` | aAAaqwq/AGI-Super-Team (MIT, 121★) | Technology selection: Quick Scan, Shortlist, Decision Pack (with ADR and PoC plan), Trend Update; source hierarchy and `Verified`/`Inference`/`Needs PoC` labels | Matrix script reviewed (local only, no network). Runs only via `/`. ⚠ The Decision Pack uses 40-60% of the context |
 | `supply-chain-risk-auditor` | trailofbits/skills (CC-BY-SA, 8.5k★) | Risk of the dependencies already in use (npm, PyPI, Go): advisories, abandoned repos, single publisher, install scripts | Needs `uv` and an authenticated `gh`. Never installs or runs the project |
 | `context7-mcp` / `context7-cli` | upstash/context7 (MIT, 65k★) | Current, version-specific docs for a library | ⚠ Sends queries to Upstash's servers |
-| `research` | dwmkerr/claude-toolkit (MIT, 24★) | Generic technical research with 2-3 sources per option | `tool-finder` does the same, better |
+| `research` | dwmkerr/claude-toolkit (MIT, 24★) | Generic technical research with 2-3 sources per option | `tool-finder` does the same, better; `ark-research` (mckinsey/agents-at-scale-ark) is a near-identical copy |
 
 | | `tool-finder` ✅ | `tech-selection-research` | `supply-chain-risk-auditor` | `context7` |
 |---|---|---|---|---|
@@ -54,67 +54,92 @@ Precedence between skills: see [packs.md](plugins/lecta/skills/setup/references/
 ### Planning and design
 | Skill | Repo | For | Note |
 |---|---|---|---|
-| `writing-plans` | obra/superpowers | Turns a design into micro-tasks with exact files and commands | Text only; strong candidate |
-| `grill-with-docs` / `grill-me` | mattpocock/skills | Interviews you about the design and keeps a glossary and ADRs | |
-| `doubt-driven-development` | addyosmani/agent-skills | Adversarial reviewer before risky decisions | |
-| `spec-driven-development` | addyosmani/agent-skills | Living requirements in git and ordered tasks | |
-| `brainstorming` | obra/superpowers | Questions and design before coding | ⚠ brings its own web server (Node) |
+| `writing-plans` | obra/superpowers | Turns a design into micro-tasks with exact files and commands | Text only; strong candidate for large changes |
+| `grill-with-docs` / `grill-me` | mattpocock/skills (333k★) | Interviews you about the design and keeps a glossary and ADRs | Useful if the project documents its decisions |
+| `doubt-driven-development` | addyosmani/agent-skills (120k★) | Adversarial reviewer before risky decisions | |
+| `spec-driven-development` | addyosmani/agent-skills | Living requirements in git and ordered tasks | Better for projects with a spec |
+| `brainstorming` | obra/superpowers | Questions and design before coding | ⚠ brings its own web server (Node scripts): review it or keep only `SKILL.md` |
 
 ### Testing and review
 | Skill | Repo | For | Note |
 |---|---|---|---|
 | `requesting-code-review` / `receiving-code-review` | obra/superpowers | Review by a clean subagent; handling feedback without blind obedience | Claude Code has `/code-review` |
-| `mutation-testing` | trailofbits/skills (CC-BY-SA) | Checks whether the tests would catch real bugs | |
-| `webapp-testing` | anthropics/skills | Web testing with Playwright | Web only |
-| `playwright-cli` | microsoft/playwright-cli | Browser from the terminal | Web only |
+| `diagnosing-bugs` | mattpocock/skills | Guided debugging | Overlaps with `systematic-debugging` |
+| `mutation-testing` | trailofbits/skills (8k★, CC-BY-SA) | Checks whether the tests would catch real bugs | |
+| `webapp-testing` | anthropics/skills | Web testing with Playwright | Web projects only |
+| `playwright-cli` · `playwright-best-practices` · `playwright-skill` | microsoft/playwright-cli (15k★) · currents-dev (443★) · lackeyjb (3k★) | Browser from the terminal / best practices / screenshots | Web only |
 
 ### Quality and architecture
-| Skill | Repo | Note |
-|---|---|---|
-| `improve-codebase-architecture` | mattpocock/skills | Finds friction and proposes refactors |
-| `code-simplification` | addyosmani/agent-skills | Claude Code has `/simplify` |
-| `clean-architecture` · `kent-beck-style` | nathankim0/clean-architecture-skills | Small repo |
+| Skill | Repo | For | Note |
+|---|---|---|---|
+| `improve-codebase-architecture` | mattpocock/skills | Finds architectural friction and proposes refactors | |
+| `code-simplification` | addyosmani/agent-skills | Simplify without changing behaviour | Claude Code has `/simplify` |
+| `clean-architecture` · `kent-beck-style` | nathankim0/clean-architecture-skills (119★) | Dependency direction, simple design | |
+| `ub-quality` | robert-hoffmann/uncle-bob (37★) | Uncle Bob style quality (Clean Code), limited to the code touched | Small repo |
 
 ### Git and releases
-| Skill | Repo | For |
-|---|---|---|
-| `changelog-generator` | ComposioHQ/awesome-claude-skills | Release notes from commits |
-| `open-sourcing` | trailofbits/skills | Audit secrets and license before making a repo public |
+| Skill | Repo | For | Note |
+|---|---|---|---|
+| `changelog-generator` | ComposioHQ/awesome-claude-skills (80k★) | Release notes from commits | Useful when releases use `vX.Y.Z` tags |
+| `open-sourcing` | trailofbits/skills | Audit secrets, license, etc. before making a repo public | For when a project goes public |
 
 ### Docs and Obsidian
-| Skill | Repo | Note |
-|---|---|---|
-| `obsidian-bases` · `json-canvas` · `defuddle` · `obsidian-cli` | obsidianmd/obsidian-skills (official) | Trusted source; not read yet |
-| `documentation-engineer` (subagent) | rohitg00/awesome-claude-code-toolkit | Checks docs against the real code |
-| `claude-obsidian` | AgriciDaniel/claude-obsidian | "Second brain" for a personal vault |
+| Skill | Repo | For | Note |
+|---|---|---|---|
+| `obsidian-bases` · `json-canvas` · `defuddle` · `obsidian-cli` | obsidianmd/obsidian-skills (official) | `.base` views, `.canvas` maps, web pages to Markdown, controlling Obsidian | Trusted source; not read yet |
+| `developer-docs-framework` | anivar/developer-docs-framework (19★, no declared license) | Diátaxis + style guides, templates and checklist | Small, new repo |
+| `documentation-engineer` (subagent) | rohitg00/awesome-claude-code-toolkit (2.8k★) | Checks docs against the real code | |
+| `docs-create-local` · `obsidian-master-skill` | julianobarbosa/claude-code-skills (17★) | Save external docs locally / single Obsidian skill | Small repo |
+| `claude-obsidian` | AgriciDaniel/claude-obsidian (16k★) | "Second brain" that ingests sources into the vault | For a personal vault, not for code projects |
+
+About the Diátaxis layout (`docs/tutorials`, `how-to`, `reference`, `explanation`, `adr/`): good for new projects
+with docs for other people. If a project already keeps its own decision log, do not restructure it: it already
+fulfils the ADR idea.
 
 ### Security
-| Skill | Repo |
-|---|---|
-| `static-analysis` · `semgrep-rule-creator` · `insecure-defaults` · `differential-review` | trailofbits/skills |
-| `owasp-security` | agamm/claude-code-owasp |
+| Skill | Repo | For |
+|---|---|---|
+| `static-analysis` · `semgrep-rule-creator` · `insecure-defaults` · `differential-review` · `audit-context-building` · `yara-authoring` | trailofbits/skills | SAST audits with CodeQL/Semgrep, custom rules, change review |
+| `owasp-security` | agamm/claude-code-owasp (463★) | OWASP Top 10:2025, ASVS, LLM |
+| `snyk-fix` | snyk/studio-recipes (72★) | Fix vulnerabilities with Snyk (needs an account) |
+| `awesome-skills-security` | Eyadkelleh (415★, no license) | Pentest payloads and agents; authorized labs only |
 
 Claude Code has `/security-review`.
 
-### Web and design
+### Web, UI and design
 | Skill | Repo |
 |---|---|
-| `frontend-design` · `canvas-design` | anthropics/skills |
-| `react-best-practices` · `web-design-guidelines` | vercel-labs/agent-skills |
-| `impeccable` | pbakaus (⚠ brings a Rust hook) |
+| `frontend-design` · `canvas-design` | anthropics/skills (201k★) |
+| `react-best-practices` · `web-design-guidelines` · `composition-patterns` | vercel-labs/agent-skills (35k★) |
+| `ui-ux-pro-max` | nextlevelbuilder (154k★) |
+| `impeccable` | pbakaus (117k★); ⚠ brings a Rust hook: review it |
 
-### DevOps and databases
+### DevOps, Linux and databases
 | Skill | Repo |
 |---|---|
-| `dockerfile-generator` · `github-actions-validator` | akin-ozer/cc-devops-skills |
-| `supabase-postgres-best-practices` | supabase/agent-skills |
+| `dockerfile-generator` · `terraform-validator` · `github-actions-validator` | akin-ozer/cc-devops-skills (345★) |
+| `kubernetes-skill` | LukasNiessen (480★) |
+| `sysadmin-security` · `sysadmin-diagnose` | HermeticOrmus (9★) |
+| `supabase-postgres-best-practices` | supabase/agent-skills (3k★) |
+| `postgresql-best-practices` | microsoft/postgres-skills (61★; brings an MCP server) |
 
 ### Context and tokens
 | Tool | Repo | Note |
 |---|---|---|
-| Graphify | Graphify-Labs/graphify | Code graph; only for large repos; installs a Python package and hooks |
-| caveman | juliusbrussee | Terse replies |
-| context-compression | muratcankoylan | Structured context compaction |
+| Graphify | Graphify-Labs/graphify (153k★) | Code graph with Tree-sitter. Only worth it in large repos (hundreds of files); installs a Python package and hooks |
+| code-review-graph | tirth8205 (32k★) | Same idea, PR-oriented; 30 MCP tools |
+| GitNexus | abhigyanpatwari (48k★, unclear license) | Call graph for refactors |
+| caveman | juliusbrussee (123k★) | Terse replies and output compression |
+| lean-ctx | yvgude (3.9k★) | Read cache and compression (MCP) |
+| context-compression | muratcankoylan (18k★) | Structured context compaction |
+
+### Meta and productivity
+| Skill | Repo | Note |
+|---|---|---|
+| `skill-creator` | anthropics/skills | Create and improve skills; some environments already ship it as `anthropic-skills:skill-creator` |
+| `mcp-builder` | anthropics/skills | For building MCP servers |
+| `docx` / `pdf` / `xlsx` / `pptx` | anthropics/skills | Office documents and PDF; some environments already ship them as `anthropic-skills:*` |
+| `research` / `research-deep` | Weizhena/Deep-Research-skills (2.6k★) | General research; some environments already have `anthropic-skills:deep-research` |
 
 ---
 
@@ -123,11 +148,14 @@ Claude Code has `/security-review`.
 | What | Why |
 |---|---|
 | Full `obra/superpowers` plugin | Its session-start hook pushes towards branches and worktrees. Single skills are used instead |
-| `using-git-worktrees` · `finishing-a-development-branch` · `git-workflow-and-versioning` | They impose a git workflow |
+| `using-git-worktrees` · `finishing-a-development-branch` · `pr` · `git-workflow-and-versioning` | They impose a git workflow (branches, PRs or their own commit rules) |
 | Original git-guardrails | Blocks every `git push`. Replaced by `git-guard` |
 | Original `handoff` | Writes to the temp folder. Replaced by the `essentials` `handoff` |
 | `subagent-driven-development` | Launches many subagents; expensive for small projects |
+| `clean-code-skills` (hatlesswizard, 5★) · `martin-clean-code` (5★) | Uncle Bob's Clean Code, but almost no usage; the ertugrul-dmr one is Python/TS only. For that style, prefer `ub-quality` |
 | `tech-research` (psylch, 2★) | Uses Grok with the browser's logged-in session and DeepWiki (third parties) and spawns agent teams |
 | `tech-stack-evaluator` (alirezarezvani) | Built for companies: 5-year TCO, clouds, fixed weights |
-| `translate-bridge` | Sends every prompt to an external translation API |
-| `claude-code-obsidian` (az9713) · `util-research-library` · `research-guide` | No license and almost no usage |
+| `util-research-library` (dawiddutoit) · `research-guide` (beshkenadze) | 2-4★ and no license |
+| `claude-code-obsidian` (az9713, 4★) | Nearly abandoned and no license |
+| `translate-bridge` (xiaobaaaa, 1★) | Translates every prompt with an external API (or Ollama): sends prompts to third parties. The real loss when working in Spanish is small |
+| `claude-english-buddy-for-claude` (xiaolai, 36★) | Forces you to write in English |
