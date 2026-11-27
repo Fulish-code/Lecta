@@ -9,8 +9,8 @@
 3. Reject it if it imposes a git workflow, sends code or prompts to third parties without asking, or ships a hook
    that changes behaviour beyond what it says.
 4. If it passes, copy it into the right pack under `plugins/<pack>/skills/`, with only generic changes (nothing
-   specific to one project), and copy its license as `plugins/<pack>/LICENSE-<origin>.txt` and into `licenses/`.
-5. Update both catalogs (`CATALOG.md`, `CATALOGO.md`), `plugins/lecta/skills/setup/references/packs.md` if the
+   specific to one project), and copy its license as `LICENSE.txt` inside the skill folder, as `plugins/<pack>/LICENSE-<origin>.txt` and into `licenses/`.
+5. Update both catalogs (`CATALOG.md`, `CATALOGO.md`), the pack table in `plugins/lecta/skills/setup/SKILL.md` if the
    packs change, and add an entry in `reviews/`.
 6. Run `claude plugin validate .` before committing.
 

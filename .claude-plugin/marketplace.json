@@ -64,12 +64,23 @@
     {
       "name": "ponytail",
       "source": "./plugins/ponytail",
-      "description": "The smallest complete change: reuse the project, the stdlib or an installed dependency before writing new code; plus review, audit and shortcut-debt reports. / El cambio completo más pequeño, con revisión, auditoría y deuda.",
+      "description": "The smallest complete change: reuse the project, the stdlib or an installed dependency before writing new code; plus a ledger of `shortcut:` comments. / El cambio completo más pequeño, más la lista de deuda de los comentarios `shortcut:`.",
       "license": "MIT",
       "keywords": [
         "simplicity",
+        "refactoring",
+        "tech-debt"
+      ]
+    },
+    {
+      "name": "ponytail-reports",
+      "source": "./plugins/ponytail-reports",
+      "description": "One-shot quality reports in the ponytail style: review of a change and audit of a whole repo. / Informes de calidad estilo ponytail: revisión de un cambio y auditoría del repo.",
+      "license": "MIT",
+      "keywords": [
         "review",
-        "refactoring"
+        "audit",
+        "quality"
       ]
     },
     {

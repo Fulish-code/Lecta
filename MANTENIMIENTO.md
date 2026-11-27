@@ -9,8 +9,8 @@
 3. Descartarla si impone un flujo de git, manda código o prompts a terceros sin preguntar, o trae un hook que
    cambia el comportamiento más allá de lo que dice.
 4. Si pasa, copiarla al paquete que toque en `plugins/<paquete>/skills/`, solo con cambios genéricos (nada
-   específico de un proyecto), y copiar su licencia como `plugins/<paquete>/LICENSE-<origen>.txt` y en `licenses/`.
-5. Actualizar los dos catálogos (`CATALOG.md`, `CATALOGO.md`), `plugins/lecta/skills/setup/references/packs.md` si
+   específico de un proyecto), y copiar su licencia como `LICENSE.txt` dentro de la carpeta de la skill, como `plugins/<paquete>/LICENSE-<origen>.txt` y en `licenses/`.
+5. Actualizar los dos catálogos (`CATALOG.md`, `CATALOGO.md`), la tabla de paquetes de `plugins/lecta/skills/setup/SKILL.md` si
    cambian los paquetes, y añadir una entrada en `reviews/`.
 6. Ejecutar `claude plugin validate .` antes de commitear.
 

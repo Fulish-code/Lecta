@@ -1,0 +1,15 @@
+{
+  "name": "ponytail-reports",
+  "description": "One-shot quality reports in the ponytail style: review of a change and audit of a whole repo. / Informes de calidad estilo ponytail: revisión de un cambio y auditoría del repo.",
+  "author": {
+    "name": "Fulish-code"
+  },
+  "homepage": "https://github.com/Fulish-code/Lecta",
+  "repository": "https://github.com/Fulish-code/Lecta",
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "audit",
+    "quality"
+  ]
+}

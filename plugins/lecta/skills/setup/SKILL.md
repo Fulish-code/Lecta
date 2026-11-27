@@ -12,9 +12,11 @@ user approves. Speak the user's language.
 
 ## 1. Preferences (only once)
 
-Read `~/.claude/lecta-preferences.md`. If it exists, use it and do not ask again (mention in one line that you
-used it, and that the user can edit it). If it does not exist, ask in a single round (AskUserQuestion when
-available), then save the answers there:
+Read `~/.claude/lecta-preferences.md` with the Read tool, not a shell command (it is outside the project, so Claude Code may ask the user for permission
+once; say so in one line before reading). If it exists, use it and do not ask again (mention in one line that you
+used it, and that the user can edit it). If it does not exist, first take what the user's instructions already
+answer (for example the global `CLAUDE.md`: language, git rules) and say where each answer came from; ask only the
+rest, in a single round (AskUserQuestion when available), then save all the answers there:
 
 - Language for replies and handoff notes.
 - Git workflow the skills must respect: direct commits on the main branch, or branches and pull requests. Lecta
@@ -39,8 +41,30 @@ Without running the project, find out:
 
 ## 3. Propose
 
-Read [references/packs.md](references/packs.md) for the packs, their skills and when each fits. Propose a short
-list with one line of reason per pack, and say what you left out and why. Candidates that are not yet reviewed are
+Install with `claude plugin install <pack>@lecta --scope project`.
+
+| Pack | Skills | When it fits |
+|---|---|---|
+| `essentials` | `verification-before-completion`, `systematic-debugging`, `handoff` (only with `/essentials:handoff`) | Any project with code |
+| `git-guard` | Hook: blocks force push, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, deleting tags or stashes, history rewrites. Allows a normal push. Needs Python 3 | Any git repository |
+| `tdd` | `test-driven-development` | Projects with automated tests (or that should have them) |
+| `obsidian` | `obsidian-markdown` | Projects with an Obsidian vault or Obsidian notes |
+| `ponytail` | `ponytail` (lite/full/ultra), `ponytail-debt` | Projects with code where lean changes matter. `ponytail-debt` pays off when the code uses `shortcut:` comments (search for them) |
+| `ponytail-reports` | `ponytail-review`, `ponytail-audit` (one-shot reports) | `ponytail-audit` when inheriting a repo or before a big cleanup. Skip `ponytail-review` if the user already uses `/code-review` |
+| `tool-research` | `tool-finder` | Whenever a dependency or tool has to be chosen |
+
+Profiles: **base** `essentials` + `git-guard`; **with tests** + `tdd`; **with Obsidian notes** + `obsidian`;
+**choosing a stack or many dependencies** + `tool-research`; **lean code** + `ponytail`; **inherited repo** + `ponytail-reports`.
+
+Overlaps and precedence:
+- `tdd` + `ponytail`: TDD wins (the failing test first). Ponytail only asks for "a small test", which could come
+  later. Write this in the project notes.
+- `ponytail-review` overlaps with Claude Code's built-in `/code-review`; use one, not both.
+- Do not add a second debugging skill next to `systematic-debugging`.
+- Built into Claude Code, no skill needed: `/code-review`, `/simplify`, `/security-review`.
+- In copy mode a pack can be partial: copy only the skills that fit (for example only `ponytail`, without `ponytail-debt`).
+
+Propose a short list with one line of reason per pack, and say what you left out and why. Candidates that are not yet reviewed are
 in the catalog (`CATALOG.md` in https://github.com/Fulish-code/Lecta); mention one only when the project clearly
 needs it, and say it is unreviewed.
 
@@ -55,25 +79,44 @@ Ask for approval before installing anything.
 3. Tell the user to restart Claude Code (or run `/reload-plugins`) so the skills load.
 
 **Copy mode**
-1. Shallow-clone the repository into a new, empty temporary folder:
-   `git clone --depth 1 https://github.com/Fulish-code/Lecta <tmp>/lecta`.
-2. Copy each approved skill folder from `<tmp>/lecta/plugins/<pack>/skills/<skill>` to
-   `<project>/.claude/skills/`, plus the pack's `LICENSE-*.txt` next to it.
-3. For `git-guard`, copy `hooks/block_dangerous_git.py` to `<project>/.claude/hooks/` and merge this into
-   `<project>/.claude/settings.json` (keep the hooks already there):
+
+Claude Code protects `<project>/.claude/`, so every write there asks the user. Keep it to two approvals: one shell
+command that copies everything, and one edit of `settings.json` if `git-guard` was chosen. Say so before starting.
+Never write the skill files one by one with the Write tool.
+
+1. Find Lecta on disk: read `~/.claude/plugins/known_marketplaces.json` with the Read tool and take
+   `lecta.installLocation` (`<src>`). It is the full marketplace, already downloaded. If `lecta` is not there, run
+   `claude plugin marketplace add Fulish-code/Lecta` and read it again. Do not clone the repository.
+2. In a single shell command, create `<project>/.claude/skills/` and copy each approved skill folder from
+   `<src>/plugins/<pack>/skills/<skill>` into it. Each skill folder already carries its `LICENSE.txt`; copy nothing
+   else. For `git-guard`, the same command copies `block_dangerous_git.py` and `LICENSE-block_dangerous_git.txt`
+   from `<src>/plugins/git-guard/hooks/` to `<project>/.claude/hooks/`. For example, in PowerShell:
+   ```powershell
+   $s='<src>\plugins'; New-Item -ItemType Directory -Force .claude\skills,.claude\hooks | Out-Null
+   Copy-Item -Recurse -Force "$s\essentials\skills\verification-before-completion","$s\tdd\skills\test-driven-development" .claude\skills\
+   Copy-Item -Force "$s\git-guard\hooks\block_dangerous_git.py","$s\git-guard\hooks\LICENSE-block_dangerous_git.txt" .claude\hooks\
+   ```
+   or in Bash:
+   ```bash
+   s='<src>/plugins'; mkdir -p .claude/skills .claude/hooks
+   cp -r "$s/essentials/skills/verification-before-completion" "$s/tdd/skills/test-driven-development" .claude/skills/
+   cp "$s/git-guard/hooks/block_dangerous_git.py" "$s/git-guard/hooks/LICENSE-block_dangerous_git.txt" .claude/hooks/
+   ```
+3. For `git-guard`, merge this into `<project>/.claude/settings.json` in one edit (keep the hooks already there):
    ```json
    { "hooks": { "PreToolUse": [ { "matcher": "Bash|PowerShell", "hooks": [ { "type": "command",
      "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_dangerous_git.py\"" } ] } ] } }
    ```
    If `python3` is not on the PATH (common on Windows), use `python` instead.
-4. Delete the temporary clone.
+4. If a step is refused, do not retry it another way: tell the user which approval is missing, or offer plugin
+   mode, which needs no file copies.
 
 ## 5. Project notes
 
 Add or update a `## Lecta` section in the project's `CLAUDE.md` (create the file if needed), short:
 - Installed packs and the date (YYYY-MM-DD).
 - The commands the skills need: how to run the tests, how to build.
-- Precedence when skills overlap (see packs.md), for example: with `tdd` installed, the failing test comes first
+- Precedence when skills overlap (see section 3), for example: with `tdd` installed, the failing test comes first
   even when `ponytail` only asks for "a small test".
 - The git workflow from the preferences.
 
@@ -81,7 +124,7 @@ Ask before committing the `.claude/` folder or `CLAUDE.md`: some users keep them
 
 ## `review` argument
 
-Compare what is installed with `references/packs.md` and the online catalog: report skills that no longer fit,
+Compare what is installed with the table in section 3 and the online catalog: report skills that no longer fit,
 overlaps, and updates (`claude plugin update <pack>@lecta`). Change nothing without approval.
 
 ## Rules

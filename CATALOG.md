@@ -27,11 +27,11 @@ reference, every script and every hook were read, and it does nothing it does no
 | `git-guard` | hook `block_dangerous_git.py` | based on git-guardrails from mattpocock/skills | Blocks force push, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, deleting tags or stashes, history rewrites. **Allows a normal push** | Rewritten in Python without `jq`; ignores quoted text; works for Bash and PowerShell |
 | `tdd` | `test-driven-development` | obra/superpowers | The failing test first; guidance to keep tests honest | Removed references to superpowers |
 | `obsidian` | `obsidian-markdown` | obsidianmd/obsidian-skills (official, MIT) | Obsidian syntax: wikilinks, callouts, properties, embeds | None |
-| `ponytail` | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` | DietrichGebert/ponytail (MIT, commit `ebd8654`) | The smallest complete change: reuse the project, the stdlib or an installed dependency; levels lite/full/ultra. Change review, repo audit and a ledger of `shortcut:` comments | Skills only, without the plugin or its Node hooks. Reports in the user's language. Dropped `-gain` (the author's benchmark figures) and `-help` |
+| `ponytail` · `ponytail-reports` | `ponytail`, `ponytail-debt` · `ponytail-review`, `ponytail-audit` | DietrichGebert/ponytail (MIT, commit `ebd8654`) | The smallest complete change: reuse the project, the stdlib or an installed dependency; levels lite/full/ultra. Change review, repo audit and a ledger of `shortcut:` comments | Skills only, without the plugin or its Node hooks. Reports in the user's language. Dropped `-gain` (the author's benchmark figures) and `-help`. Split in two packs so the reports do not count against the skill limit |
 | `tool-research` | `tool-finder` | PaulRBerg/agent-skills (MIT, commit `bacb99d`) | Finds, compares and recommends libraries, CLIs, extensions, databases or skills from primary sources; first checks whether the stdlib or something installed is enough | Removed the author's `coordination: exempt` header and `agents/openai.yaml`; added `winget`/`scoop` for Windows and answering in the user's language |
 | `lecta` | `setup` | own | Looks at the project, asks preferences once and proposes what to install | — |
 
-Precedence between skills: see [packs.md](plugins/lecta/skills/setup/references/packs.md).
+Precedence between skills: see [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.md) (section 3).
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "ponytail",
-  "description": "The smallest complete change: reuse the project, the stdlib or an installed dependency before writing new code; plus review, audit and shortcut-debt reports. / El cambio completo más pequeño, con revisión, auditoría y deuda.",
+  "description": "The smallest complete change: reuse the project, the stdlib or an installed dependency before writing new code; plus a ledger of `shortcut:` comments. / El cambio completo más pequeño, más la lista de deuda de los comentarios `shortcut:`.",
   "author": {
     "name": "Fulish-code"
   },
@@ -9,7 +9,7 @@
   "license": "MIT",
   "keywords": [
     "simplicity",
-    "review",
-    "refactoring"
+    "refactoring",
+    "tech-debt"
   ]
 }

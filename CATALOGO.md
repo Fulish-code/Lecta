@@ -27,11 +27,11 @@ entero el `SKILL.md`, cada referencia, cada script y cada hook, y que no hace na
 | `git-guard` | hook `block_dangerous_git.py` | basado en git-guardrails de mattpocock/skills | Bloquea push forzado, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, borrar etiquetas o stash, reescribir historia. **Permite el push normal** | Reescrito en Python sin `jq`; ignora el texto entre comillas; vale para Bash y PowerShell |
 | `tdd` | `test-driven-development` | obra/superpowers | Primero la prueba que falla; guía para que las pruebas sean honestas | Quitadas las referencias a superpowers |
 | `obsidian` | `obsidian-markdown` | obsidianmd/obsidian-skills (oficial, MIT) | Sintaxis de Obsidian: wikilinks, callouts, propiedades, embeds | Ninguno |
-| `ponytail` | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` | DietrichGebert/ponytail (MIT, commit `ebd8654`) | El cambio completo más pequeño: reutilizar el proyecto, la stdlib o una dependencia ya instalada; niveles lite/full/ultra. Revisión de cambios, auditoría del repo y lista de comentarios `shortcut:` | Solo las skills, sin el plugin ni sus hooks en Node. Los informes salen en el idioma del usuario. Descartadas `-gain` (cifras del benchmark del autor) y `-help` |
+| `ponytail` · `ponytail-reports` | `ponytail`, `ponytail-debt` · `ponytail-review`, `ponytail-audit` | DietrichGebert/ponytail (MIT, commit `ebd8654`) | El cambio completo más pequeño: reutilizar el proyecto, la stdlib o una dependencia ya instalada; niveles lite/full/ultra. Revisión de cambios, auditoría del repo y lista de comentarios `shortcut:` | Solo las skills, sin el plugin ni sus hooks en Node. Los informes salen en el idioma del usuario. Descartadas `-gain` (cifras del benchmark del autor) y `-help`. Partido en dos paquetes para que los informes no cuenten en el límite de skills |
 | `tool-research` | `tool-finder` | PaulRBerg/agent-skills (MIT, commit `bacb99d`) | Busca, compara y recomienda librerías, CLIs, extensiones, bases de datos o skills con fuentes primarias; primero mira si basta la stdlib o lo instalado | Quitada la cabecera `coordination: exempt` del autor y `agents/openai.yaml`; añadidos `winget`/`scoop` para Windows y responder en el idioma del usuario |
 | `lecta` | `setup` | propia | Mira el proyecto, pregunta preferencias una vez y propone qué instalar | — |
 
-Prioridades entre skills: ver [packs.md](plugins/lecta/skills/setup/references/packs.md).
+Prioridades entre skills: ver [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.md) (sección 3).
 
 ---
 

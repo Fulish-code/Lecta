@@ -33,7 +33,8 @@ claude plugin install essentials@lecta --scope project
 | `git-guard` | Hook que bloquea órdenes de git destructivas (push forzado, `reset --hard`, `clean -f`, `branch -D`...) y permite el push normal. Requiere Python 3 |
 | `tdd` | `test-driven-development` |
 | `obsidian` | `obsidian-markdown` |
-| `ponytail` | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`: el cambio completo más pequeño |
+| `ponytail` | `ponytail`, `ponytail-debt`: el cambio completo más pequeño y la lista de atajos tomados |
+| `ponytail-reports` | `ponytail-review`, `ponytail-audit`: revisión de un cambio o auditoría del repo entero, a petición |
 | `tool-research` | `tool-finder`: elegir librerías y herramientas con fuentes primarias |
 
 Para empezar: `essentials` + `git-guard`, y `tdd` si el proyecto tiene pruebas.
