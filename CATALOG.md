@@ -4,7 +4,7 @@
 
 Status: ✅ reviewed and published in Lecta · 🟡 candidate (the repository exists, not fully reviewed) · ⛔ rejected.
 
-Stars, licenses and activity checked on GitHub on 2026-11-26/27. "Reviewed" means the whole `SKILL.md`, every
+Stars, licenses and activity checked on GitHub on 2026-12-03. "Reviewed" means the whole `SKILL.md`, every
 reference, every script and every hook were read, and it does nothing it does not say.
 
 ## Criteria
@@ -33,7 +33,7 @@ reference, every script and every hook were read, and it does nothing it does no
 | `obsidian` | `obsidian-bases`, `json-canvas` | obsidianmd/obsidian-skills (official, commit `9c9560a`) | `.base` views (tables, cards, filters, formulas) and `.canvas` maps (nodes, edges, groups) | None |
 | `planning` | `writing-plans` | obra/superpowers (commit `22f0b46`) | Turns a spec into small tasks with exact files, signatures, tests and commands, with a self-review | No worktrees or other superpowers skills required; plans in `docs/plans/`; commits follow the project's rules; both execution modes described inline |
 | `planning` | `doubt-driven-development` | addyosmani/agent-skills (MIT, commit `e997ac5`) | Fresh-context adversarial review of risky decisions: CLAIM → EXTRACT → DOUBT → RECONCILE → STOP, at most 3 cycles | Only via `/` (each cycle spawns a subagent); no dependency on the author's personas or orchestration reference; the cross-model second opinion is offered once and only runs with an explicit yes, since it sends code to third parties |
-| `grill` | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling` | mattpocock/skills (MIT, commit `6f7f783`) | Design interview in rounds with a recommended answer per question; `domain-modeling` keeps a `GLOSSARY.md` and minimal ADRs | None, except skill names inside the plugin |
+| `grill` | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling` | mattpocock/skills (MIT, commit `6f7f783`; `domain-modeling` at `8755a4c`) | Design interview in rounds with a recommended answer per question; `domain-modeling` keeps a `GLOSSARY.md` and minimal ADRs | None, except skill names inside the plugin |
 | `lecta` | `setup` | own | Looks at the project, asks preferences once and proposes what to install | — |
 
 Precedence between skills: see [setup/SKILL.md](plugins/lecta/skills/setup/SKILL.md) (section 3).
@@ -96,7 +96,7 @@ Precedence between skills: see [setup/SKILL.md](plugins/lecta/skills/setup/SKILL
 |---|---|---|---|
 | `defuddle` · `obsidian-cli` | obsidianmd/obsidian-skills (official) | Clean web pages to Markdown, control Obsidian | Need external tools (defuddle CLI, Obsidian CLI); not read yet |
 | `developer-docs-framework` | anivar/developer-docs-framework (19★, no declared license) | Diátaxis + style guides, templates and checklist | Small, new repo |
-| `documentation-engineer` (subagent) | rohitg00/awesome-claude-code-toolkit (2.8k★) | Checks docs against the real code | |
+| `documentation-engineer` (subagent) | rohitg00/awesome-claude-code-toolkit (2.8k★) | Checks docs against the real code | No activity since 2026-05 |
 | `docs-create-local` · `obsidian-master-skill` | julianobarbosa/claude-code-skills (17★) | Save external docs locally / single Obsidian skill | Small repo |
 | `claude-obsidian` | AgriciDaniel/claude-obsidian (16k★) | "Second brain" that ingests sources into the vault | For a personal vault, not for code projects |
 
