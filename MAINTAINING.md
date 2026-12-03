@@ -22,6 +22,11 @@
 2. **Candidates:** check that they are still alive (stars, last activity, archived). Mark abandoned ones ⛔.
 3. **News and replacements:** search (skills.sh, r/ClaudeCode, Hacker News, Anthropic, Trail of Bits, Vercel,
    Microsoft) for new skills that improve or replace something here. Add them as 🟡 with the reason.
-4. **Claude Code:** check whether new built-in features (skills, hooks, commands) make a Lecta skill obsolete,
+4. **Sustained hype:** look for what was hyped a few weeks ago (GitHub Trending, skill lists, r/ClaudeCode,
+   Hacker News, blogs) and check on GitHub that it is still alive: stars, a recent push, not archived. What holds
+   up goes in as 🟡 under "Sustained hype", marked as untested, with what kind of project it suits and its
+   warnings (hooks, license, external services). A one-day spike is not enough: it has to keep growing or stay
+   active weeks later; distrust brand-new repos that copy a famous name.
+5. **Claude Code:** check whether new built-in features (skills, hooks, commands) make a Lecta skill obsolete,
    as happened with `/code-review`, `/simplify` and `/security-review`.
-5. Write the result in `reviews/YYYY-MM-DD.md`.
+6. Write the result in `reviews/YYYY-MM-DD.md`.
