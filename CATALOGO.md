@@ -149,6 +149,27 @@ Claude Code ya trae `/security-review`.
 | `docx` / `pdf` / `xlsx` / `pptx` | anthropics/skills | Documentos de Office y PDF; en algunos entornos ya vienen como `anthropic-skills:*` |
 | `research` / `research-deep` | Weizhena/Deep-Research-skills (2.6k★) | Investigación general; en algunos entornos ya existe `anthropic-skills:deep-research` |
 
+### Con hype sostenido (sin probar)
+
+Tuvieron hype hace semanas o meses y siguen activos (comprobado en GitHub el 2026-12-03). **Nadie los ha probado
+ni revisado a fondo**: son ideas de qué podría servir según el proyecto.
+
+| Qué | Repo | Para qué tipo de proyecto | Nota |
+|---|---|---|---|
+| `taste-skill` | Leonxlnx/taste-skill (MIT, 125k★, desde 2026-02) | Webs y UI: dirección de arte, imágenes de referencia y comprobación en el navegador en vez de diseño genérico | Una sola skill; trae `install.sh` (no hace falta usarlo) |
+| `diagram-design` | cathrynlavery/diagram-design (MIT, 78k★, desde 2026-04) | Documentación con diagramas: 54 tipos de diagrama en SVG editorial en vez de Mermaid | Plugin con scripts de Python para generar ejemplos; revisar qué se ejecuta |
+| `i-have-adhd` | ayghri/i-have-adhd (MIT, 64k★, desde 2026-05) | Cualquiera: respuestas con lo importante primero, sin enterrarlo | ⚠ Trae hooks «always-on» que se inyectan en cada sesión; usar solo la skill |
+| `find-skills` | vercel-labs/skills (MIT, 42k★, 4,3M instalaciones según skills.sh) | Buscar skills para el proyecto | Se solapa con `tool-finder` y con `/lecta:setup`; el CLI `npx skills` instala en global |
+| `claude-seo` | AgriciDaniel/claude-seo (MIT, 34k★, desde 2026-02) | Webs públicas: SEO técnico, schema, E-E-A-T | 29 sub-skills y 20 subagentes: pesado; el autor lo promociona él mismo |
+| Everything Claude Code (ECC) | affaan-m/ECC (MIT, 316k★) | Arnés completo: skills, memoria, seguridad, investigación | ⚠ Enorme y con hooks: como mucho, sacar skills sueltas |
+| `claude-code-best-practice` | shanraisshan (MIT, 70k★) | Guía de referencia, no skill | Para leer, no para instalar |
+| Directorio oficial de plugins | anthropics/claude-plugins-official (Apache-2.0, 49k★) | Plugins revisados por Anthropic | Fuente a vigilar en cada revisión |
+| MiroFish | 666ghj/MiroFish (AGPL-3.0, 87k★, #1 en Trending en marzo de 2026) | Simulaciones y predicciones con enjambres de agentes | No es una skill sino una aplicación; AGPL (no se puede meter en Lecta); sin push desde 2026-10-16; no publica ninguna medida de acierto |
+
+Cargar MCPs según se necesiten: no se encontró ningún repo con hype sostenido. Hay proyectos pequeños
+(`Consiliency/pmcp`, 24★, activo; `sitbon/magg`, 143★; `anaisbetts/mcp-installer`, 1,5k★, parado desde 2024).
+Claude Code 2.1.332 ya permite que los servidores MCP traigan skills (beta).
+
 ---
 
 ## ⛔ Descartadas

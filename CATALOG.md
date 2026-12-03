@@ -149,6 +149,27 @@ Claude Code has `/security-review`.
 | `docx` / `pdf` / `xlsx` / `pptx` | anthropics/skills | Office documents and PDF; some environments already ship them as `anthropic-skills:*` |
 | `research` / `research-deep` | Weizhena/Deep-Research-skills (2.6k★) | General research; some environments already have `anthropic-skills:deep-research` |
 
+### Sustained hype (untested)
+
+Hyped weeks or months ago and still active (checked on GitHub on 2026-12-03). **Nobody has tested or fully
+reviewed them**: they are ideas of what could help, depending on the project.
+
+| What | Repo | What kind of project | Note |
+|---|---|---|---|
+| `taste-skill` | Leonxlnx/taste-skill (MIT, 125k★, since 2026-02) | Websites and UI: art direction, reference images and a browser check instead of generic design | A single skill; ships an `install.sh` (not needed) |
+| `diagram-design` | cathrynlavery/diagram-design (MIT, 78k★, since 2026-04) | Docs with diagrams: 54 diagram types as editorial SVG instead of Mermaid | Plugin with Python scripts that build examples; check what runs |
+| `i-have-adhd` | ayghri/i-have-adhd (MIT, 64k★, since 2026-05) | Any: answers that lead with what matters | ⚠ Ships "always-on" hooks injected into every session; use the skill only |
+| `find-skills` | vercel-labs/skills (MIT, 42k★, 4.3M installs per skills.sh) | Finding skills for a project | Overlaps `tool-finder` and `/lecta:setup`; the `npx skills` CLI installs globally |
+| `claude-seo` | AgriciDaniel/claude-seo (MIT, 34k★, since 2026-02) | Public websites: technical SEO, schema, E-E-A-T | 29 sub-skills and 20 subagents: heavy; self-promoted by its author |
+| Everything Claude Code (ECC) | affaan-m/ECC (MIT, 316k★) | Full harness: skills, memory, security, research | ⚠ Huge and ships hooks: at most, take single skills |
+| `claude-code-best-practice` | shanraisshan (MIT, 70k★) | Reference guide, not a skill | To read, not to install |
+| Official plugin directory | anthropics/claude-plugins-official (Apache-2.0, 49k★) | Plugins reviewed by Anthropic | Source to watch at every review |
+| MiroFish | 666ghj/MiroFish (AGPL-3.0, 87k★, #1 on Trending in March 2026) | Simulations and predictions with agent swarms | Not a skill but an app; AGPL (cannot go into Lecta); no push since 2026-10-16; publishes no accuracy measure |
+
+Loading MCPs on demand: no repo with sustained hype was found. There are small projects (`Consiliency/pmcp`, 24★,
+active; `sitbon/magg`, 143★; `anaisbetts/mcp-installer`, 1.5k★, idle since 2024). Claude Code 2.1.332 already lets
+MCP servers ship skills (beta).
+
 ---
 
 ## ⛔ Rejected
